@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Postcard with Video & Design</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: 'Georgia', serif;
+    background-color: #fdfdfd;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 50px;
+    padding: 20px 0;
+  }
+
+  .card {
+    position: relative;
+    width: 90%;
+    max-width: 1200px;
+    height: 600px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: rgba(255,255,255,0.95);
+  }
+
+  /* Amplop di kiri */
+  .envelope-bg {
+    position: absolute;
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40%;
+    height: auto;
+    z-index: 1;
+    object-fit: contain;
+  }
+
+  /* Tombol klik / gambar 3 */
+  .main-image {
+    position: absolute;
+    left: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40%;
+    height: auto;
+    max-height: 85%;
+    cursor: pointer;
+    z-index: 2;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .main-image:hover {
+    transform: translateY(-50%) scale(1.05);
+  }
+
+  /* Surat muncul di kanan */
+  .letter {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40%;
+    height: auto;
+    max-height: 85%;
+    z-index: 2;
+    object-fit: contain;
+    display: none;
+    cursor: pointer;
+  }
+
+  /* Card video */
+  .video-card {
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0,0,0,0.8);
+  }
+
+  .video-card video {
+    width: 80%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  /* Card baru di bawah video */
+  .design-card {
+    width: 90%;
+    max-width: 1200px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(255,255,255,0.95);
+    overflow: hidden;
+    padding: 20px;
+  }
+
+  .design-card img {
+    width: 80%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  @media (max-width: 768px) {
+    .envelope-bg, .main-image, .letter {
+      width: 60%;
+    }
+    .video-card video, .design-card img {
+      width: 95%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Card amplop & surat -->
+  <div class="card">
+    <img src="1.png" alt="Envelope" class="envelope-bg">
+    <img src="3.png" alt="Click Here" class="main-image" id="clickImage">
+    <img src="2....png" alt="Letter" class="letter" id="letter">
+  </div>
+
+  <!-- Card video -->
+  <div class="video-card">
+    <video controls>
+      <source src="mba tiara.mp4" type="video/mp4">
+      Browser Anda tidak mendukung video HTML5.
+    </video>
+  </div>
+
+  <!-- Card desain baru di bawah video -->
+  <div class="design-card">
+    <img src="mba tiaraaa.jpeg" alt="Design Card">
+  </div>
+</div>
+
+<script>
+  const clickImage = document.getElementById('clickImage');
+  const letter = document.getElementById('letter');
+
+  // klik gambar 3 → tampilkan surat, sembunyikan gambar 3
+  clickImage.addEventListener('click', () => {
+    clickImage.style.display = 'none';
+    letter.style.display = 'block';
+  });
+
+  // klik surat → sembunyikan surat, tampilkan gambar 3
+  letter.addEventListener('click', () => {
+    letter.style.display = 'none';
+    clickImage.style.display = 'block';
+  });
+</script>
+
+</body>
+</html>
